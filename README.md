@@ -213,7 +213,7 @@ Tightly crop the TEM image based on the atomic positions.
 
 ### Cell18: Free atom optimization
 
-As in **Cell12: Unit cell optimization**, this cell runs gradient descent, but on all atoms in the analysis window. The **variables** have the same meaning as in **Cell12: Unit cell optimization**. Generally, it takes much longer to get satisfactory convergence than **Cell12: Unit cell optimization**. It might take an hour to overnight, depending on the number of atoms to be analyzed, image quality, and the performance of the computing system.
+As in **Cell12: Unit cell optimization**, this cell runs gradient descent, but on all atoms in the analysis window. The **variables** have the same meaning as in **Cell12: Unit cell optimization**. Here, you can select types of masks. If you select "bound", all positions that could not be found by the peak finder in **Cell15: Correct positions with peak finder-cp** will be fixed, and they are not included in the optimization. If you select "update", among the positions not found in **Cell15: Correct positions with peak finder-cp**, only unupdated positions in **Cell16: Correct positions manually-cp** will be fixed, and they are not included in the optimization. Generally, it takes much longer to get satisfactory convergence than **Cell12: Unit cell optimization**. It might take an hour to overnight, depending on the number of atoms to be analyzed, image quality, and the performance of the computing system.
 
 To restart the optimization, run the previous cell, then this cell. To start from previously optimized parameters, run the following cell, then this cell.
 
