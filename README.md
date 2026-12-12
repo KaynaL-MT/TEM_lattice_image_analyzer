@@ -135,9 +135,9 @@ In the upper left corner, the atom label shows which atom you should pick. You c
 
 Pad and pad size are used multiple times in this code. Pad is defined with a center pixel and pad size. Pad size is an integer and defines a square surrounding area from the center pixel, as shown above. This cell uses pad to find peaks within the areas defined by pad. First, you are prompted to input pad sizes for each atom, as follows.
 
-<img width="522" height="677" alt="image" src="https://github.com/user-attachments/assets/a73dceb7-3d5b-4d75-a08e-468b6b19ff9b" />
+<img width="517" height="240" alt="image" src="https://github.com/user-attachments/assets/95279076-eba2-4fd3-90c2-bdf26d58b962" />
 
-Given the pad sizes, pads will be generated based on the atomic coordinates chosen in **Cell9: Select positions in unitcell-cp**. If you click the `Find peak` button, the local maxima will be found within the pads. If some local maxima are found on the pad boundaries, a corresponding message will be printed out, and the original positions will be retained. 
+Given the pad sizes, pads will be generated based on the atomic coordinates chosen in **Cell9: Select positions in unitcell-cp**. If you click the `Find peak` button, the local maxima will be found within the pads. If some local maxima are found on the pad boundaries, a corresponding message will be printed out, and the original positions will be retained. Average pooling with a uniform kernel is used to locate intensity peaks. The kernel size can be adjusted using `Conv. size`.
 
 ### Cell11: Set initial parameters for unit cell optimization-cp
 
@@ -199,13 +199,13 @@ This cell generates atomic positions for the TEM image. It replicates the atomic
 
 ### Cell15: Correct positions with peak finder-cp
 
-As in **Cell10: Correct atomic positions with peak finder-cp**, you will input pad sizes and marker size, and the peak finder will find the peaks near the atomic coordinates generated in **Cell14: Generate positions-cp**. For each atom type, the number of cases where the peak is found on the boundaries will be printed out, and the update will be rejected (original position retained). You can also conduct Gaussian smoothing in this cell. Click the `save` button to save the atomic positions and smoothed image.
+As in **Cell10: Correct atomic positions with peak finder-cp**, you will input pad sizes and marker size, convolution size, and the peak finder will find the peaks near the atomic coordinates generated in **Cell14: Generate positions-cp**. For each atom type, the number of cases where the peak is found on the boundaries will be printed out, and the update will be rejected (original position retained). Running this cell generates a mask for peaks on boundaries. You can use this mask to fix the positions of corresponding atoms and exclude them from the optimization process. You can also conduct Gaussian smoothing in this cell. Click the `save` button to save the atomic positions, mask and smoothed image.
 
-### Cell16: Correct positions manually-cp-optional
+### Cell16: Correct positions manually-cp
 
-<img width="555" height="480" alt="image" src="https://github.com/user-attachments/assets/9630ce21-f45a-4189-ab7e-83ba2999b6f3" />
+<img width="515" height="487" alt="image" src="https://github.com/user-attachments/assets/33a381fe-22bc-45e9-a540-7449f66a5db0" />
 
-In this cell, you can investigate the cases where the peak finding in **Cell15: Correct positions with peak finder-cp** was unsuccessful and manually pick the most plausible peaks. You can choose `pad_size` for the window size you look into. After locating the plausible peak position by clicking on the image, hit the `update` button to save the corrected position. Click the `save` button to save the atomic positions and smoothed image. This is an optional cell. If all peaks are found in the previous cell, you can skip it.
+In this cell, you can investigate the cases where the peak finding in **Cell15: Correct positions with peak finder-cp** was unsuccessful and manually pick the most plausible peaks. You can choose `pad_size` for the window size you look into. Using the drop-down menu, you can select the atom type you want to look for. Press the left and right arrow keys on the keyboard to move across the figures. After locating the plausible peak position by clicking on the image, hit the `update` button to save the corrected position. If you do not hit `update`, original positions will be retained. Running this cell generates a mask for atoms whose positions are not updated. You use this mask to fix the positions for those atoms and exclude the positions from the optimization later. Click the `save` button to save the updated atomic positions and mask. 
 
 ### Cell17: Preset for free atom optimization-cp
 
@@ -245,7 +245,7 @@ You can conveniently access the optimized parameters using the uploaded notebook
 
 The following cell explains the variables.
 
-<img width="1455" height="386" alt="image" src="https://github.com/user-attachments/assets/98d66d80-a008-4e97-9339-e04cddc2edd8" />
+<img width="1180" height="375" alt="image" src="https://github.com/user-attachments/assets/170214d4-687d-45ba-ac24-b5a7e1c9f12a" />
 
 Remarkably, you can easily sort out the data based on the rows and columns using `pos_sorted' and 'params_sorted`.
 
